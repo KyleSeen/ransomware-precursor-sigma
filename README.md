@@ -4,7 +4,7 @@
 
 Detection-only [Sigma](https://sigmahq.io) rules for what ransomware does on Windows just before and during encryption: deleting shadow copies and backups, disabling boot recovery, and dropping ransom notes.
 
-Each rule ships with its own test events, checked by CI on every push: attack examples it must match, and look-alike admin commands it must ignore (for example `vssadmin list shadows` and `bcdedit /enum`). The rules are also converted with pySigma to Splunk SPL and to KQL for Microsoft Defender XDR ([`queries/`](queries)). See [What is and isn't tested](#what-is-and-isnt-tested).
+Each rule ships with its own test events, checked by CI on every push: attack examples it must match, and look-alike admin commands it must ignore (for example `vssadmin list shadows` and `bcdedit /enum`). CI also replays 8,471 real Sysmon events captured from everyday work in Windows Sandbox, and fails on any hit ([False-positive run](#false-positive-run)). The rules are also converted with pySigma to Splunk SPL and to KQL for Microsoft Defender XDR ([`queries/`](queries)). See [What is and isn't tested](#what-is-and-isnt-tested).
 
 ## Rules
 
@@ -54,6 +54,26 @@ These events were written to probe this pack's own false positives, so this is n
 - T1490 #1 `43819286-91a9-4369-90ed-d31fb4da2c01`, #2 `6a3ff8dd-f49c-4272-a658-11c2fe58bd88`, #3 `263ba6cb-ea2b-41c9-9d4e-b652dadd002c`, #4 `cf21060a-80b3-4238-a595-22525de4ab81`, #5 `39a295ca-7059-4a88-86f6-09556c1211e7`, #7 `584331dd-75bc-4c02-9e0b-17f5fd81c748`
 - T1486 #10 `ab3f793f-2dcc-4da5-9c71-34988307263f` (the Akira note)
 
+## False-positive run
+
+The look-alike tests only cover what someone thought to write, so the rules were also run against real activity. [`sandbox/`](sandbox) starts a throwaway Windows Sandbox and installs Sysmon. Its config logs every process creation (Event ID 1) and every file creation (Event ID 11). The script then runs everyday workloads and exports the events. [`sandbox/replay.py`](sandbox/replay.py) runs every rule over them with the same harness as the tests.
+
+First run, 8 Dec 2026, Windows 11 build 26300: **0 hits on 8,471 events.**
+
+| Workload | Process creations | File creations | Hits |
+|---|---:|---:|---:|
+| Write 500 everyday files, including look-alike names (`README.md`, `Recovery_plan.docx`, `decrypt_tool_manual.pdf` and 3 more) | 0 | 508 | 0 |
+| 7-Zip: archive the files, then extract the archive | 2 | 509 | 0 |
+| Robocopy mirror | 1 | 508 | 0 |
+| ffmpeg: generate and transcode a 30 s video | 4 | 9 | 0 |
+| Shallow `git clone` of SigmaHQ (5,603 files) | 8 | 6,819 | 0 |
+| The look-alike admin commands, run for real: `vssadmin list shadows` and `list shadowstorage`, `bcdedit /enum` and `/enum all`, `wbadmin get versions`, two PowerShell `Win32_ShadowCopy` queries | 21 | 20 | 0 |
+| Setup, and Windows' own activity between workloads | 4 | 58 | 0 |
+
+- **CI replays the capture.** It is committed in [`sandbox/runs/20261208-235354/`](sandbox/runs/20261208-235354) and replayed on every push, so a rule change that would fire on it fails the build.
+- **WMIC was skipped.** It is not on this Windows build.
+- **This is not a false-positive rate.** One clean machine running a short list of tools is not a real fleet. The [write-up](docs/write-up.md) covers how the run worked and what it doesn't show.
+
 ## Run it
 
 ```bash
@@ -63,9 +83,10 @@ pip install -r requirements.txt
 sigma check --fail-on-issues rules # lint
 pytest                             # attack + benign tests
 bash convert.sh                    # regenerate queries/
+python sandbox/replay.py sandbox/runs/20261208-235354   # replay the captured Sandbox run
 ```
 
-CI runs all three on every push and fails if `queries/` no longer matches the rules.
+CI runs all four on every push and fails if `queries/` no longer matches the rules. To capture a new run, enable Windows Sandbox, run `powershell -File sandbox\launch.ps1` on the host, then `python sandbox/replay.py sandbox/out/<run>`.
 
 ## How the tests work
 
@@ -80,7 +101,8 @@ Field names follow Sysmon: Event ID 1 for process creation and Event ID 11 for f
 
 | | How it is checked | Not checked |
 |---|---|---|
-| Rule logic | `pytest` runs every rule through pySigma's SQLite backend against 48 attack and 42 benign events | The events are hand-written, not captured from real Sysmon logs |
+| Rule logic | `pytest` runs every rule through pySigma's SQLite backend against 48 attack and 42 benign events | The attack events are hand-written, not captured from a real attack |
+| Everyday activity | CI replays 8,471 real Sysmon events from the [Windows Sandbox run](#false-positive-run) and fails on any hit | One clean machine and a short list of tools. No backup agents, imaging tools or admin scripts |
 | Splunk SPL | CI regenerates it from the rules and fails if the committed file is stale | Never run in Splunk. It assumes `source="WinEventLog:Microsoft-Windows-Sysmon/Operational"`; change the source if you ingest Sysmon as `XmlWinEventLog` |
 | KQL | As for SPL | Never run in Defender or Sentinel. It queries Defender for Endpoint tables (`DeviceProcessEvents`, `DeviceFileEvents`), so it works in Defender XDR advanced hunting, or in Microsoft Sentinel where the Defender XDR connector streams those tables. It does not query Sysmon events collected into Sentinel |
 
@@ -88,7 +110,7 @@ The queries are pySigma output, unedited.
 
 ## Limitations
 
-- **The test events are hand-written.** They are built from documented attacker and admin command lines, not yet captured from real Sysmon logs.
+- **The attack events are hand-written.** They are built from documented attacker command lines, not captured from real attacks. The benign side also has a real Sysmon capture, but only from one clean Windows Sandbox run.
 - **Command-line rules miss what never reaches a command line.** That includes obfuscated or encoded PowerShell (`-EncodedCommand`) and ransomware that deletes shadow copies through the VSS API itself.
 - **Quoting inside the command beats these rules.** For example, `wbadmin "delete" catalog` does not match. Every command-line rule here has this weakness.
 - **The exemptions can be abused by someone who has read them.** A decoy `wbadmin start ` elsewhere in a wbadmin delete command hides it. A PowerShell alias placed after a character the rule does not list (a tab, `&`, `=`) is missed. Closing these needs regular expressions, which this pack avoids so the rules stay portable and the offline tests stay exact.
@@ -105,7 +127,7 @@ The queries are pySigma output, unedited.
 
 ## Possible next steps (not committed)
 
-- Capture test events from Sysmon inside Windows Sandbox, using Atomic Red Team tests for T1490 and T1486, and replay them through the harness.
+- Capture attack events with the same Sandbox kit, by running Atomic Red Team tests for T1490 and T1486, and replay them through the harness.
 - Check the generated KQL with a Kusto parser.
 - A `diskshadow` rule.
 - Correlation rules: the same note file name written to many folders, mass file renames, and one host opening SMB connections to many others (T1021.002).

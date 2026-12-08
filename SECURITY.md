@@ -2,10 +2,12 @@
 
 ## What this repository is
 
-Detection rules (Sigma YAML), synthetic test events (JSON Lines), a pytest harness and
-SIEM queries generated from the rules. It contains no attack tooling, no malware samples and
-nothing that blocks, isolates or changes a system. Nothing in it executes the command lines
-that appear in the test events.
+Detection rules (Sigma YAML), synthetic test events (JSON Lines), a pytest harness,
+SIEM queries generated from the rules, and the scripts and Sysmon capture of a false-positive
+run in Windows Sandbox. It contains no attack tooling, no malware samples and nothing that
+blocks, isolates or changes a system. Nothing in it executes the attack command lines that
+appear in the test events. The Sandbox script runs only everyday workloads and read-only admin
+commands, inside a throwaway Windows Sandbox.
 
 ## Reporting
 
