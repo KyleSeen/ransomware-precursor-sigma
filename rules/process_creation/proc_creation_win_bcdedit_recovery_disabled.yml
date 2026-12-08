@@ -1,5 +1,8 @@
 title: Windows Boot Recovery Disabled via Bcdedit
 id: ac18c9bc-15e1-406b-a902-3fe5007fbade
+related:
+    - id: 1444443e-6757-43e4-9ea4-c8fc705f79a2  # SigmaHQ proc_creation_win_bcdedit_boot_conf_tamper
+      type: similar
 status: experimental
 description: |
     Detects bcdedit turning off Windows Recovery or telling the boot manager to ignore
@@ -7,6 +10,8 @@ description: |
     the boot configuration (bcdedit /enum) or re-enabling recovery is not matched.
 references:
     - https://attack.mitre.org/techniques/T1490/
+    - https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/bcdedit--set
+    - https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1490/T1490.md
 author: Manhong
 date: 2026-12-08
 tags:
@@ -20,16 +25,22 @@ detection:
         - Image|endswith: '\bcdedit.exe'
         - OriginalFileName: 'bcdedit.exe'
     recovery:
-        CommandLine|contains: 'recoveryenabled'
-    recovery_off:
-        CommandLine|contains:
-            - ' no'
-            - ' off'
-    bootstatus:
         CommandLine|contains|all:
-            - 'bootstatuspolicy'
+            - 'set'
+            - 'recoveryenabled'
+    filter_recovery_on:
+        # fail closed: only a command ENDING in the documented yes/on value is exempt, so a decoy "recoveryenabled yes" earlier in the line, quoting or spelling tricks still alert
+        CommandLine|endswith:
+            - 'recoveryenabled yes'
+            - 'recoveryenabled on'
+    bootstatus:
+        CommandLine|contains: 'bootstatuspolicy'
+    bootstatus_ignore:
+        CommandLine|contains:
             - 'ignoreallfailures'
-    condition: img and ((recovery and recovery_off) or bootstatus)
+            - 'ignorebootfailures'
+    condition: img and ((recovery and not filter_recovery_on) or (bootstatus and bootstatus_ignore))
 falsepositives:
     - Kiosk or lab images built with recovery disabled on purpose
+    - Re-enabling recovery with unusual spacing or quoting (the rule fails closed)
 level: high

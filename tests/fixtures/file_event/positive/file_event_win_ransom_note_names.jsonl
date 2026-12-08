@@ -1,6 +1,12 @@
 {"EventID": 11, "Image": "C:\\Users\\Public\\payload.exe", "TargetFilename": "C:\\Users\\alice\\Documents\\HOW_TO_DECRYPT.txt", "_why": "Hive-style note"}
-{"EventID": 11, "Image": "C:\\Users\\Public\\payload.exe", "TargetFilename": "C:\\Users\\alice\\Desktop\\RyukReadMe.html", "_why": ""}
+{"EventID": 11, "Image": "C:\\Users\\Public\\payload.exe", "TargetFilename": "C:\\Users\\alice\\Desktop\\RyukReadMe.html", "_why": "Ryuk note"}
 {"EventID": 11, "Image": "C:\\Users\\Public\\payload.exe", "TargetFilename": "C:\\Users\\bob\\Pictures\\@Please_Read_Me@.txt", "_why": "WannaCry"}
-{"EventID": 11, "Image": "C:\\Users\\Public\\payload.exe", "TargetFilename": "D:\\Data\\ClopReadMe.txt", "_why": ""}
+{"EventID": 11, "Image": "C:\\Users\\Public\\payload.exe", "TargetFilename": "D:\\Data\\ClopReadMe.txt", "_why": "Cl0p note"}
 {"EventID": 11, "Image": "C:\\Users\\Public\\payload.exe", "TargetFilename": "C:\\Users\\alice\\Documents\\Restore-My-Files.txt", "_why": "LockBit 2.0, mixed case"}
-{"EventID": 11, "Image": "C:\\Users\\Public\\payload.exe", "TargetFilename": "C:\\Shares\\Finance\\akira_readme.txt", "_why": ""}
+{"EventID": 11, "Image": "C:\\Users\\Public\\payload.exe", "TargetFilename": "C:\\Shares\\Finance\\akira_readme.txt", "_why": "Akira note on a file share"}
+{"EventID": 11, "Image": "C:\\Users\\Public\\payload.exe", "TargetFilename": "C:\\Users\\alice\\Desktop\\HOW-TO-DECRYPT.txt", "_why": "hyphenated generic name"}
+{"EventID": 11, "Image": "C:\\Users\\Public\\payload.exe", "TargetFilename": "C:\\Users\\alice\\Desktop\\DECRYPT_INSTRUCTIONS.html", "_why": "generic name, .html"}
+{"EventID": 11, "Image": "C:\\Users\\Public\\payload.exe", "TargetFilename": "D:\\Data\\DECRYPT-INSTRUCTIONS.htm", "_why": "generic name, .htm"}
+{"EventID": 11, "Image": "C:\\Users\\Public\\payload.exe", "TargetFilename": "C:\\Users\\bob\\Documents\\HOW_TO_RECOVER_FILES.hta", "_why": "generic name, .hta"}
+{"EventID": 11, "Image": "C:\\Users\\Public\\payload.exe", "TargetFilename": "C:\\Shares\\HR\\RESTORE_FILES.txt", "_why": "generic name on a share"}
+{"EventID": 11, "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "TargetFilename": "C:\\Users\\alice\\Desktop\\akira_readme.txt", "_why": "ART T1486 #10 ab3f793f-2dcc-4da5-9c71-34988307263f Akira Ransomware drop Files with .akira Extension and Ransomnote"}

@@ -21,7 +21,13 @@ detection:
         - OriginalFileName: 'WBADMIN.EXE'
     cmd:
         CommandLine|contains: ' delete '
-    condition: img and cmd
+    filter_start:
+        # 'start backup' can carry ' delete ' inside a quoted -include path; exempt only when 'start' is the verb, so ' start ' inside a path cannot hide a delete
+        CommandLine|contains:
+            - 'wbadmin start '
+            - 'wbadmin.exe start '
+            - 'wbadmin.exe" start '
+    condition: img and cmd and not filter_start
 falsepositives:
     - An administrator deliberately removing old system state backups
 level: high

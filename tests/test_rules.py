@@ -25,7 +25,7 @@ def matching_events(rule_path, events):
     query = sqliteBackend().convert(SigmaCollection.from_yaml(rule_path.read_text(encoding="utf-8")))[0]
     cols = sorted({k for e in events for k in e})
     db = sqlite3.connect(":memory:")
-    db.execute(f"CREATE TABLE logs ({', '.join(f'[{c}]' for c in cols)})")
+    db.execute(f"CREATE TABLE logs ({', '.join(f'[{c}] COLLATE NOCASE' for c in cols)})")
     db.executemany(
         f"INSERT INTO logs VALUES ({', '.join('?' * len(cols))})",
         [[e.get(c) for c in cols] for e in events],
@@ -47,3 +47,9 @@ def test_fires_on_every_attack_fixture(rule):
 def test_silent_on_benign_activity(rule):
     hits = matching_events(rule, load(FIXTURES / rule.parent.name / "benign.jsonl"))
     assert not hits, f"false positives: {[h.get('CommandLine') or h.get('TargetFilename') for h in hits]}"
+
+
+@pytest.mark.parametrize("fixture", sorted(FIXTURES.rglob("*.jsonl")), ids=lambda p: p.relative_to(FIXTURES).as_posix())
+def test_every_fixture_says_why(fixture):
+    empty = [e.get("CommandLine") or e.get("TargetFilename") for e in load(fixture) if not e.get("_why")]
+    assert not empty, f"fixtures without a _why note: {empty}"

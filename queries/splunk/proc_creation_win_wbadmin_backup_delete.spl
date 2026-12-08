@@ -1,1 +1,1 @@
-source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 Image="*\\wbadmin.exe" OR OriginalFileName="WBADMIN.EXE" CommandLine="* delete *"
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 Image="*\\wbadmin.exe" OR OriginalFileName="WBADMIN.EXE" CommandLine="* delete *" NOT (CommandLine IN ("*wbadmin start *", "*wbadmin.exe start *", "*wbadmin.exe\" start *"))

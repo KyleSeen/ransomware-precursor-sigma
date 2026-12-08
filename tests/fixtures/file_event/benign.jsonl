@@ -1,9 +1,12 @@
 {"EventID": 11, "Image": "C:\\Program Files\\Git\\cmd\\git.exe", "TargetFilename": "C:\\Users\\alice\\source\\repo\\README.md", "_why": "a bare 'read' substring matcher counts this"}
 {"EventID": 11, "Image": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "TargetFilename": "C:\\Users\\alice\\Documents\\spreadsheet.xlsx", "_why": "contains 'read'"}
-{"EventID": 11, "Image": "C:\\Windows\\System32\\notepad.exe", "TargetFilename": "C:\\Users\\alice\\Documents\\thread_notes.txt", "_why": ""}
-{"EventID": 11, "Image": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE", "TargetFilename": "C:\\Users\\alice\\Documents\\already_read.docx", "_why": ""}
+{"EventID": 11, "Image": "C:\\Windows\\System32\\notepad.exe", "TargetFilename": "C:\\Users\\alice\\Documents\\thread_notes.txt", "_why": "contains 'read' inside 'thread'"}
+{"EventID": 11, "Image": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE", "TargetFilename": "C:\\Users\\alice\\Documents\\already_read.docx", "_why": "contains 'read' in an ordinary document"}
 {"EventID": 11, "Image": "C:\\Users\\alice\\Downloads\\setup.exe", "TargetFilename": "C:\\Program Files\\ExampleApp\\readme.txt", "_why": "installer readme"}
-{"EventID": 11, "Image": "C:\\Program Files\\Git\\cmd\\git.exe", "TargetFilename": "C:\\Users\\alice\\source\\repo\\docs\\HOW_TO_RELEASE.md", "_why": ""}
-{"EventID": 11, "Image": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE", "TargetFilename": "C:\\Users\\alice\\Documents\\Recovery_plan.docx", "_why": ""}
-{"EventID": 11, "Image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "TargetFilename": "C:\\Users\\alice\\Downloads\\decrypt_tool_manual.pdf", "_why": ""}
-{"EventID": 11, "Image": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE", "TargetFilename": "C:\\Users\\alice\\Documents\\Restore files checklist.docx", "_why": ""}
+{"EventID": 11, "Image": "C:\\Program Files\\Git\\cmd\\git.exe", "TargetFilename": "C:\\Users\\alice\\source\\repo\\docs\\HOW_TO_RELEASE.md", "_why": "HOW_TO_ prefix like a note, but not a note name"}
+{"EventID": 11, "Image": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE", "TargetFilename": "C:\\Users\\alice\\Documents\\Recovery_plan.docx", "_why": "recovery wording in an ordinary document"}
+{"EventID": 11, "Image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "TargetFilename": "C:\\Users\\alice\\Downloads\\decrypt_tool_manual.pdf", "_why": "contains 'decrypt' but no note name"}
+{"EventID": 11, "Image": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE", "TargetFilename": "C:\\Users\\alice\\Documents\\Restore files checklist.docx", "_why": "note-name words separated by spaces, not underscores"}
+{"EventID": 11, "Image": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE", "TargetFilename": "C:\\Users\\alice\\Documents\\IT\\RESTORE_FILES\\runbook.docx", "_why": "lead5 FP: ordinary file inside a folder named RESTORE_FILES"}
+{"EventID": 11, "Image": "C:\\Windows\\System32\\notepad.exe", "TargetFilename": "C:\\Scripts\\restore_files_from_backup.ps1", "_why": "lead5 FP: admin script whose name starts restore_files"}
+{"EventID": 11, "Image": "C:\\Windows\\explorer.exe", "TargetFilename": "C:\\Users\\alice\\Documents\\IT Runbooks\\HOW_TO_RECOVER_FILES\\step1.png", "_why": "lead5 FP: screenshot inside a runbook folder named HOW_TO_RECOVER_FILES"}
