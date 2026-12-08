@@ -34,13 +34,13 @@ detection:
             - 'ClopReadMe'
             - 'akira_readme'
     ext:
-        # note-like files only, so documents and scripts inside a RESTORE_FILES folder stay quiet
+        # generic names only need a note-like extension, so documents and scripts inside a RESTORE_FILES folder stay quiet
         TargetFilename|endswith:
             - '.txt'
             - '.html'
             - '.htm'
             - '.hta'
-    condition: 1 of name_* and ext
+    condition: name_family or (name_generic and ext)
 falsepositives:
     - Security awareness training material or malware research samples using these names
 level: high

@@ -10,3 +10,4 @@
 {"EventID": 11, "Image": "C:\\Users\\Public\\payload.exe", "TargetFilename": "C:\\Users\\bob\\Documents\\HOW_TO_RECOVER_FILES.hta", "_why": "generic name, .hta"}
 {"EventID": 11, "Image": "C:\\Users\\Public\\payload.exe", "TargetFilename": "C:\\Shares\\HR\\RESTORE_FILES.txt", "_why": "generic name on a share"}
 {"EventID": 11, "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "TargetFilename": "C:\\Users\\alice\\Desktop\\akira_readme.txt", "_why": "ART T1486 #10 ab3f793f-2dcc-4da5-9c71-34988307263f Akira Ransomware drop Files with .akira Extension and Ransomnote"}
+{"EventID": 11, "Image": "C:\\Users\\Public\\payload.exe", "TargetFilename": "C:\\Users\\alice\\Desktop\\RyukReadMe.rtf", "_why": "guard: a distinctive family note name fires whatever the extension"}

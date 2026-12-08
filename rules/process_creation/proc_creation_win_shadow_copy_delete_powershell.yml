@@ -36,17 +36,21 @@ detection:
             - '.Delete('
             - 'Remove-CimInstance'
             - 'Remove-WmiObject'
-            # aliases only as their own token (after a space, pipe, semicolon, bracket or brace), so $ServerCimSession does not match
+            # aliases only as their own token (after a space, pipe, semicolon, bracket, brace or quote), so $ServerCimSession does not match
             - ' rcim'
             - '|rcim'
             - ';rcim'
             - '(rcim'
             - '{rcim'
+            - '"rcim'
+            - "'rcim"
             - ' rwmi'
             - '|rwmi'
             - ';rwmi'
             - '(rwmi'
             - '{rwmi'
+            - '"rwmi'
+            - "'rwmi"
     condition: img and cmd_class and cmd_delete
 falsepositives:
     - Administrative scripts that clean up old shadow copies
