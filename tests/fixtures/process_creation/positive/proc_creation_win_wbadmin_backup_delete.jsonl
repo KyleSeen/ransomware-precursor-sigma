@@ -1,0 +1,3 @@
+{"EventID": 1, "Image": "C:\\Windows\\System32\\wbadmin.exe", "OriginalFileName": "WBADMIN.EXE", "CommandLine": "wbadmin delete catalog -quiet", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "_why": ""}
+{"EventID": 1, "Image": "C:\\Windows\\System32\\wbadmin.exe", "OriginalFileName": "WBADMIN.EXE", "CommandLine": "wbadmin.exe DELETE SYSTEMSTATEBACKUP -keepVersions:0", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "_why": ""}
+{"EventID": 1, "Image": "C:\\Windows\\System32\\wbadmin.exe", "OriginalFileName": "WBADMIN.EXE", "CommandLine": "wbadmin delete backup -keepVersions:0 -quiet", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "_why": ""}

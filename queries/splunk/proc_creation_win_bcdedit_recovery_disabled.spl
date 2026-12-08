@@ -1,0 +1,1 @@
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 Image="*\\bcdedit.exe" OR OriginalFileName="bcdedit.exe" (CommandLine="*recoveryenabled*" CommandLine IN ("* no*", "* off*")) OR (CommandLine="*bootstatuspolicy*" CommandLine="*ignoreallfailures*")

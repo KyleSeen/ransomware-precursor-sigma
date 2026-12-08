@@ -1,0 +1,3 @@
+{"EventID": 1, "Image": "C:\\Windows\\System32\\bcdedit.exe", "OriginalFileName": "bcdedit.exe", "CommandLine": "bcdedit.exe /set {default} recoveryenabled No", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "_why": ""}
+{"EventID": 1, "Image": "C:\\Windows\\System32\\bcdedit.exe", "OriginalFileName": "bcdedit.exe", "CommandLine": "bcdedit /set {default} bootstatuspolicy ignoreallfailures", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "_why": ""}
+{"EventID": 1, "Image": "C:\\Windows\\System32\\bcdedit.exe", "OriginalFileName": "bcdedit.exe", "CommandLine": "bcdedit.exe /set {current} recoveryenabled off", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "_why": ""}

@@ -1,0 +1,6 @@
+{"EventID": 11, "Image": "C:\\Users\\Public\\payload.exe", "TargetFilename": "C:\\Users\\alice\\Documents\\HOW_TO_DECRYPT.txt", "_why": "Hive-style note"}
+{"EventID": 11, "Image": "C:\\Users\\Public\\payload.exe", "TargetFilename": "C:\\Users\\alice\\Desktop\\RyukReadMe.html", "_why": ""}
+{"EventID": 11, "Image": "C:\\Users\\Public\\payload.exe", "TargetFilename": "C:\\Users\\bob\\Pictures\\@Please_Read_Me@.txt", "_why": "WannaCry"}
+{"EventID": 11, "Image": "C:\\Users\\Public\\payload.exe", "TargetFilename": "D:\\Data\\ClopReadMe.txt", "_why": ""}
+{"EventID": 11, "Image": "C:\\Users\\Public\\payload.exe", "TargetFilename": "C:\\Users\\alice\\Documents\\Restore-My-Files.txt", "_why": "LockBit 2.0, mixed case"}
+{"EventID": 11, "Image": "C:\\Users\\Public\\payload.exe", "TargetFilename": "C:\\Shares\\Finance\\akira_readme.txt", "_why": ""}

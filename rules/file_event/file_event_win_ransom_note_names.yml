@@ -1,0 +1,38 @@
+title: Known Ransom Note File Name Created
+id: 5d555d75-f731-476f-9199-91c591d88a3c
+status: experimental
+description: |
+    Detects creation of files named like the ransom notes of well-known families. It
+    matches distinctive names only: a bare "readme" or anything merely containing "read"
+    (README.md, spreadsheet.xlsx) is not matched. Families that use generic names such as
+    readme.txt need a count-based rule instead.
+references:
+    - https://attack.mitre.org/techniques/T1486/
+author: Manhong
+date: 2026-12-08
+tags:
+    - attack.impact
+    - attack.t1486
+logsource:
+    category: file_event
+    product: windows
+detection:
+    sel_generic:
+        TargetFilename|contains:
+            - 'HOW_TO_DECRYPT'
+            - 'HOW-TO-DECRYPT'
+            - 'DECRYPT_INSTRUCTIONS'
+            - 'DECRYPT-INSTRUCTIONS'
+            - 'HOW_TO_RECOVER_FILES'
+            - 'RESTORE_FILES'
+            - 'RESTORE-MY-FILES'
+    sel_family:
+        TargetFilename|contains:
+            - '@Please_Read_Me@'
+            - 'RyukReadMe'
+            - 'ClopReadMe'
+            - 'akira_readme'
+    condition: 1 of sel_*
+falsepositives:
+    - Security awareness training material or malware research samples using these names
+level: high

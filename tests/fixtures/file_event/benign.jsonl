@@ -1,0 +1,9 @@
+{"EventID": 11, "Image": "C:\\Program Files\\Git\\cmd\\git.exe", "TargetFilename": "C:\\Users\\alice\\source\\repo\\README.md", "_why": "a bare 'read' substring matcher counts this"}
+{"EventID": 11, "Image": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "TargetFilename": "C:\\Users\\alice\\Documents\\spreadsheet.xlsx", "_why": "contains 'read'"}
+{"EventID": 11, "Image": "C:\\Windows\\System32\\notepad.exe", "TargetFilename": "C:\\Users\\alice\\Documents\\thread_notes.txt", "_why": ""}
+{"EventID": 11, "Image": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE", "TargetFilename": "C:\\Users\\alice\\Documents\\already_read.docx", "_why": ""}
+{"EventID": 11, "Image": "C:\\Users\\alice\\Downloads\\setup.exe", "TargetFilename": "C:\\Program Files\\ExampleApp\\readme.txt", "_why": "installer readme"}
+{"EventID": 11, "Image": "C:\\Program Files\\Git\\cmd\\git.exe", "TargetFilename": "C:\\Users\\alice\\source\\repo\\docs\\HOW_TO_RELEASE.md", "_why": ""}
+{"EventID": 11, "Image": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE", "TargetFilename": "C:\\Users\\alice\\Documents\\Recovery_plan.docx", "_why": ""}
+{"EventID": 11, "Image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "TargetFilename": "C:\\Users\\alice\\Downloads\\decrypt_tool_manual.pdf", "_why": ""}
+{"EventID": 11, "Image": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE", "TargetFilename": "C:\\Users\\alice\\Documents\\Restore files checklist.docx", "_why": ""}

@@ -1,0 +1,40 @@
+title: Shadow Copies Deleted via PowerShell WMI/CIM
+id: 90e1be7d-e9fb-42d8-848e-1397be95bc71
+status: experimental
+description: |
+    Detects PowerShell deleting Win32_ShadowCopy objects, the scripted alternative to
+    vssadmin that ransomware uses to avoid command-line rules on vssadmin. Querying or
+    counting shadow copies (as backup and inventory tools do) is not matched.
+references:
+    - https://attack.mitre.org/techniques/T1490/
+author: Manhong
+date: 2026-12-08
+tags:
+    - attack.impact
+    - attack.t1490
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    img:
+        - Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+        - OriginalFileName:
+            - 'PowerShell.EXE'
+            - 'pwsh.dll'
+    cmd_class:
+        CommandLine|contains: 'Win32_ShadowCopy'
+    cmd_delete:
+        CommandLine|contains:
+            - '.Delete('
+            - 'Remove-CimInstance'
+            - 'Remove-WmiObject'
+            - 'rcim'
+            - 'rwmi'
+    condition: img and cmd_class and cmd_delete
+falsepositives:
+    - Administrative scripts that clean up old shadow copies
+level: high

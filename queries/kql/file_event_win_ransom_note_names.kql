@@ -1,0 +1,2 @@
+DeviceFileEvents
+| where (FolderPath contains "HOW_TO_DECRYPT" or FolderPath contains "HOW-TO-DECRYPT" or FolderPath contains "DECRYPT_INSTRUCTIONS" or FolderPath contains "DECRYPT-INSTRUCTIONS" or FolderPath contains "HOW_TO_RECOVER_FILES" or FolderPath contains "RESTORE_FILES" or FolderPath contains "RESTORE-MY-FILES") or (FolderPath contains "@Please_Read_Me@" or FolderPath contains "RyukReadMe" or FolderPath contains "ClopReadMe" or FolderPath contains "akira_readme")

@@ -1,0 +1,5 @@
+{"EventID": 1, "Image": "C:\\Windows\\System32\\vssadmin.exe", "OriginalFileName": "VSSADMIN.EXE", "CommandLine": "vssadmin.exe Delete Shadows /All /Quiet", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "_why": "classic pre-encryption step, mixed case"}
+{"EventID": 1, "Image": "C:\\Windows\\System32\\vssadmin.exe", "OriginalFileName": "VSSADMIN.EXE", "CommandLine": "vssadmin delete shadows /for=C: /oldest", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "_why": ""}
+{"EventID": 1, "Image": "C:\\Users\\Public\\svc.exe", "OriginalFileName": "VSSADMIN.EXE", "CommandLine": "svc.exe delete shadows /all /quiet", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "_why": "renamed binary, caught by OriginalFileName"}
+{"EventID": 1, "Image": "C:\\Windows\\System32\\wbem\\WMIC.exe", "OriginalFileName": "wmic.exe", "CommandLine": "wmic shadowcopy delete /nointeractive", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "_why": ""}
+{"EventID": 1, "Image": "C:\\Windows\\System32\\wbem\\WMIC.exe", "OriginalFileName": "wmic.exe", "CommandLine": "wmic.exe shadowcopy where \"ID='{1b2c}'\" delete", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "_why": ""}
