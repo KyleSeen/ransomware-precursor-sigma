@@ -31,6 +31,8 @@ function Fetch($url, $file) {
 }
 
 # ---------- setup (events from here are labelled "setup", not a workload) ----------
+# shortcut: these are the latest builds, not pinned or hash-checked. They only ever run inside this throwaway
+# Sandbox, and only data files come out. Pin versions and check SHA256 if a run must be exactly reproducible.
 Say 'Setting up: downloading tools and installing Sysmon' Yellow
 Fetch 'https://download.sysinternals.com/files/Sysmon.zip' 'Sysmon.zip'
 Fetch 'https://www.7-zip.org/a/7zr.exe' '7zr.exe'

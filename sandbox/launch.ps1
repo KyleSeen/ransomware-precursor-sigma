@@ -1,5 +1,7 @@
 # Starts the false-positive run in Windows Sandbox. Run on the host:  powershell -File sandbox\launch.ps1
-# The .wsb is generated per run into sandbox\out\<run>\ (git-ignored) because it holds absolute host paths.
+# The .wsb is generated per run as sandbox\out\<run>.wsb (git-ignored) because it holds absolute host paths.
+# It sits beside the run folder, not in it: the Sandbox can write to the run folder, and must not be able to
+# rewrite a config that maps host folders.
 $ErrorActionPreference = 'Stop'
 if (-not (Test-Path "$env:windir\System32\WindowsSandbox.exe")) { throw 'Windows Sandbox is not enabled on this PC.' }
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -22,7 +24,7 @@ $wsb = @"
   </LogonCommand>
 </Configuration>
 "@
-$wsbPath = Join-Path $out 'fp-run.wsb'
+$wsbPath = "$out.wsb"
 [IO.File]::WriteAllText($wsbPath, $wsb)
 Start-Process $wsbPath
 Write-Output $out
