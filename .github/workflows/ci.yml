@@ -19,5 +19,8 @@ jobs:
       # d3_fendtag is excluded: no rule uses D3FEND tags and it would fetch d3fend.mitre.org live.
       - run: sigma check --fail-on-issues --exclude d3_fendtag rules
       - run: pytest -q
+      # Real Sysmon events from the Windows Sandbox run (docs/write-up.md); replay.py exits 1 on any hit.
+      - name: Rules stay silent on the captured everyday activity
+        run: python sandbox/replay.py sandbox/runs/20261208-235354
       - name: Converted queries match the rules
         run: bash convert.sh && git diff --exit-code queries/

@@ -1,0 +1,54 @@
+{
+    "workloads":  [
+                      {
+                          "workload":  "Generate 500 everyday files",
+                          "start":  "2026-12-08T15:57:32.3792293Z",
+                          "end":  "2026-12-08T15:57:33.0982284Z",
+                          "status":  "ok",
+                          "error":  null
+                      },
+                      {
+                          "workload":  "7-Zip: archive the files",
+                          "start":  "2026-12-08T15:57:33.1739623Z",
+                          "end":  "2026-12-08T15:57:35.0223354Z",
+                          "status":  "ok",
+                          "error":  null
+                      },
+                      {
+                          "workload":  "7-Zip: extract the archive",
+                          "start":  "2026-12-08T15:57:35.0539227Z",
+                          "end":  "2026-12-08T15:57:35.4519649Z",
+                          "status":  "ok",
+                          "error":  null
+                      },
+                      {
+                          "workload":  "Robocopy mirror",
+                          "start":  "2026-12-08T15:57:35.4837604Z",
+                          "end":  "2026-12-08T15:57:36.0525041Z",
+                          "status":  "ok",
+                          "error":  null
+                      },
+                      {
+                          "workload":  "ffmpeg: make and transcode a 30 s video",
+                          "start":  "2026-12-08T15:57:36.0683071Z",
+                          "end":  "2026-12-08T15:57:48.4244677Z",
+                          "status":  "ok",
+                          "error":  null
+                      },
+                      {
+                          "workload":  "git clone (SigmaHQ, shallow)",
+                          "start":  "2026-12-08T15:57:48.4560104Z",
+                          "end":  "2026-12-08T15:58:05.8932893Z",
+                          "status":  "ok",
+                          "error":  null
+                      },
+                      {
+                          "workload":  "Read-only admin commands (the look-alikes, run for real)",
+                          "start":  "2026-12-08T15:58:05.9251589Z",
+                          "end":  "2026-12-08T15:58:26.4476847Z",
+                          "status":  "ok",
+                          "error":  null
+                      }
+                  ],
+    "run_start":  "2026-12-08T15:57:32.3319104Z"
+}

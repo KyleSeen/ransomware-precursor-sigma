@@ -1,0 +1,90 @@
+{
+  "run": "20261208-235354",
+  "rules": [
+    "file_event_win_ransom_note_names",
+    "proc_creation_win_bcdedit_recovery_disabled",
+    "proc_creation_win_shadow_copy_delete_powershell",
+    "proc_creation_win_shadow_copy_delete_vssadmin_wmic",
+    "proc_creation_win_wbadmin_backup_delete"
+  ],
+  "totals": {
+    "process_events": 40,
+    "file_events": 8431,
+    "rule_hits": 0
+  },
+  "workloads": [
+    {
+      "workload": "setup (Sysmon install, downloads)",
+      "status": "-",
+      "seconds": null,
+      "process_events": 3,
+      "file_events": 2,
+      "rule_hits": 0
+    },
+    {
+      "workload": "Generate 500 everyday files",
+      "status": "ok",
+      "seconds": 1,
+      "process_events": 0,
+      "file_events": 508,
+      "rule_hits": 0
+    },
+    {
+      "workload": "7-Zip: archive the files",
+      "status": "ok",
+      "seconds": 2,
+      "process_events": 1,
+      "file_events": 1,
+      "rule_hits": 0
+    },
+    {
+      "workload": "7-Zip: extract the archive",
+      "status": "ok",
+      "seconds": 0,
+      "process_events": 1,
+      "file_events": 508,
+      "rule_hits": 0
+    },
+    {
+      "workload": "Robocopy mirror",
+      "status": "ok",
+      "seconds": 1,
+      "process_events": 1,
+      "file_events": 508,
+      "rule_hits": 0
+    },
+    {
+      "workload": "ffmpeg: make and transcode a 30 s video",
+      "status": "ok",
+      "seconds": 12,
+      "process_events": 4,
+      "file_events": 9,
+      "rule_hits": 0
+    },
+    {
+      "workload": "git clone (SigmaHQ, shallow)",
+      "status": "ok",
+      "seconds": 17,
+      "process_events": 8,
+      "file_events": 6819,
+      "rule_hits": 0
+    },
+    {
+      "workload": "Read-only admin commands (the look-alikes, run for real)",
+      "status": "ok",
+      "seconds": 21,
+      "process_events": 21,
+      "file_events": 20,
+      "rule_hits": 0
+    },
+    {
+      "workload": "between workloads",
+      "status": "-",
+      "seconds": null,
+      "process_events": 1,
+      "file_events": 56,
+      "rule_hits": 0
+    }
+  ],
+  "hits": []
+}
