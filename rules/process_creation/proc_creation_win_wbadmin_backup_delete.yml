@@ -1,5 +1,10 @@
 title: Windows Backups Deleted via Wbadmin
 id: 4687ec1e-84aa-45ad-b42e-b85a60936fe0
+related:
+    - id: 89f75308-5b1b-4390-b2d8-d6b2340efaf8  # SigmaHQ proc_creation_win_wbadmin_delete_backups
+      type: similar
+    - id: 639c9081-f482-47d3-a0bd-ddee3d4ecd76  # SigmaHQ proc_creation_win_wbadmin_delete_all_backups
+      type: similar
 status: experimental
 description: |
     Detects wbadmin deleting the backup catalog, system state backups or other backups,
@@ -7,7 +12,8 @@ description: |
     listing or checking backups is not matched.
 references:
     - https://attack.mitre.org/techniques/T1490/
-author: Manhong
+    - https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1490/T1490.md
+author: Manhong (@KyleSeen)
 date: 2026-12-08
 tags:
     - attack.impact

@@ -8,7 +8,8 @@ description: |
     readme.txt need a count-based rule instead.
 references:
     - https://attack.mitre.org/techniques/T1486/
-author: Manhong
+    - https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1486/T1486.md
+author: Manhong (@KyleSeen)
 date: 2026-12-08
 tags:
     - attack.impact

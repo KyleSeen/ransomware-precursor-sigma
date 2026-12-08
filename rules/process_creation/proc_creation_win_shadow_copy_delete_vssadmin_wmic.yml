@@ -1,5 +1,8 @@
 title: Shadow Copies Deleted via Vssadmin or WMIC
 id: 420a9273-99ae-4b0c-9312-aa38a9ea804d
+related:
+    - id: c947b146-0abc-4c87-9c64-b17e9d7274a2  # SigmaHQ proc_creation_win_susp_shadow_copies_deletion
+      type: similar
 status: experimental
 description: |
     Detects deletion of Volume Shadow Copies with vssadmin or wmic. Most ransomware
@@ -7,7 +10,9 @@ description: |
     snapshots. Read-only commands (list, create) are deliberately not matched.
 references:
     - https://attack.mitre.org/techniques/T1490/
-author: Manhong
+    - https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1490/T1490.md
+    - https://support.microsoft.com/help/5067470
+author: Manhong (@KyleSeen)
 date: 2026-12-08
 tags:
     - attack.impact
